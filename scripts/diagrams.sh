@@ -7,7 +7,7 @@ for name in system training; do
     out=".archify/$name"
     mkdir -p "$out"
     node "$root/bin/archify.mjs" finalize architecture "docs/diagrams/$name.archify.json" "$out/$name.html" --out-dir "$(mktemp -d "$out/check.XXXXXX")" --quality showcase --json
-    cp "$out/$name.html" "docs/interactive/$name.html"
+    .venv/bin/python scripts/viewer.py "$out/$name.html" "docs/interactive/$name.html"
     node scripts/export.mjs "$root" "$name"
     inkscape ".archify/$name/raster.svg" --export-width=2160 --export-filename="docs/diagrams/$name.png"
 done
