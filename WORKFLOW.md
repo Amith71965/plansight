@@ -51,11 +51,11 @@ gh pr create --draft --base main --head phase/01-data \
   --body "Add manifest and split checks. Record the failing fixture, final test count and data-card link before review."
 ```
 
-Stage new files explicitly before using `git add -p`. Run `make publish` again for subsequent commits. It checks the origin, account, visibility, author and committer history, co-author trailers, tests, clean worktree and remote hash. It pushes only the current task branch. Use `gh pr ready` and `gh pr checks` at the review boundary. Review the contributor listing after merge with `gh api repos/Amith71965/plansight/contributors --jq '.[].login'`. A public repository can receive outside proposals. Inspect any proposed history before accepting it.
+Stage new files explicitly before using `git add -p`. Run `make publish` again for subsequent commits. It checks the origin, account, visibility, author and committer history, co-author trailers, tests, clean worktree and remote hash. It pins one commit and one push URL for verification, publishing and readback. It pushes only the current task branch. Use `gh pr ready` and `gh pr checks` at the review boundary. Review the contributor listing after merge with `gh api repos/Amith71965/plansight/contributors --jq '.[].login'`. A public repository can receive outside proposals. Inspect any proposed history before accepting it.
 
 ## Checks by cost
 
-- Each commit runs local unit tests, diagram consistency checks and whitespace checks. CI repeats the offline suite with Python 3.10 and 3.12. Use test doubles for external services and temporary directories for writes.
+- Each commit runs local unit tests, diagram consistency checks and whitespace checks. CI checks the actual submitted history and repeats the offline suite with Python 3.10 and 3.12. Use test doubles for external services and temporary directories for writes.
 - Each model change adds fixture-level checks for transforms, scoring, package compatibility and checkpoint loading. Run heavier GPU experiments separately on authorized data, attach the run manifest, then compare on the frozen validation set.
 - A release candidate receives the locked evaluation, interruption and rollback drills, browser review, fresh-clone verification and a video inspection. Keep failed runs in the report. Never quietly relax a gate after seeing the result.
 - Before any public push, check samples, logs, screenshot corners, document metadata and chart labels for private information. Exclude raw scans, raw footage, credentials and private customer data. Publish only reviewed assets.

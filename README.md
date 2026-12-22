@@ -19,11 +19,11 @@ An electrical takeoff research project for large plans, changing symbol legends 
 
 ![Stage](https://img.shields.io/badge/stage-foundation-047864?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-12-047864?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-22-047864?style=flat-square)
 
 [<img src="docs/images/geometry.png" alt="An original electrical drawing covered by six overlapping windows" width="900">](docs/images/geometry.mp4)
 
-<sub>A synthetic sheet with six windows calculated by the Python CLI. The green lines mark crop boundaries.</sub>
+<sub>A synthetic sheet with six windows calculated by the Python CLI. The colored edges show how the crops overlap.</sub>
 
 </div>
 
@@ -47,7 +47,7 @@ A small fixture can disappear when a whole drawing is resized for a detector. Pl
 |---|---|
 | Coverage | 704 combinations of small sheet dimensions and overlaps, with every pixel covered and no duplicate window |
 | Geometry example | 2,500 × 1,600 pixels → six 1,024 × 1,024 windows with at least 128 pixels of overlap |
-| Automated checks | 12 tests across geometry, CLI output and repository identity |
+| Automated checks | 22 tests across geometry, CLI output, publishing, media and offline viewers |
 | Architecture | Both proposed diagrams passed Archify validation, delivery, output inspection and browser checks |
 
 <details>
@@ -77,7 +77,7 @@ Split projects before generating crops. Freeze the model on validation data and 
 | Planned takeoff | [Archify JSON](docs/diagrams/system.archify.json) | [SVG](docs/diagrams/system.svg) · [PNG](docs/diagrams/system.png) | [Offline HTML](docs/interactive/system.html) |
 | Training and release | [Archify JSON](docs/diagrams/training.archify.json) | [SVG](docs/diagrams/training.svg) · [PNG](docs/diagrams/training.png) | [Offline HTML](docs/interactive/training.html) |
 
-Open the HTML files from a local checkout to explore the relationships. Regenerate them with `ARCHIFY_ROOT=/path/to/archify make diagrams` using Archify 3.4, Node, Chromium and Inkscape.
+Open the HTML files from a local checkout to explore the relationships. The export step applies print, keyboard and WebM compatibility fixes. Regenerate the full set with `ARCHIFY_ROOT=/path/to/archify make diagrams` using Archify 3.4, Node, Chromium and Inkscape.
 
 ## ✦ Run it yourself
 

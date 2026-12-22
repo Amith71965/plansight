@@ -1,10 +1,17 @@
 # PlanSight footage and launch edit
 
-The [first composition](geometry/index.html) uses the output of `python -m plansight`. Its original vector lighting plan illustrates geometry. No box or count in this clip comes from a detector. The nine-second silent insert is intended for the technical edit.
+The [first composition](geometry/index.html) uses the output of `python -m plansight`. Its original vector lighting plan illustrates geometry. No box or count in this clip comes from a detector. The 14-second insert follows a circuit, separates the six windows and returns them to their source positions. The original synthesized score comes from `geometry/score.py`. The clip and poster contain no project branding.
 
 ## Repeat the render
 
-Use Node 24, npm, FFmpeg and a compatible Chrome or Chromium browser. From the repository root run `make setup`, `make media-setup` and `make clip`. The latter produces `media/renders/geometry.mp4`. Inspect timing and text at the start, middle and end. Set `HYPERFRAMES_BROWSER_PATH` if Chrome is outside the standard search path. The Linux build used a project-local headless Chromium. The browser binary stays outside Git. Edit the composition locally with `.cache/tools/node_modules/.bin/hyperframes preview media/geometry` after setup and the first render.
+Use Node 24, npm, FFmpeg and a compatible Chrome or Chromium browser. With the project virtual environment ready, run `make media-setup` and `make clip`. The latter produces `media/renders/geometry.mp4`. Inspect timing and text at the start, middle and end. Set `HYPERFRAMES_BROWSER_PATH` if Chrome is outside the standard search path. The Linux build used a project-local headless Chromium. The browser binary stays outside Git. Edit the composition locally with `.cache/tools/node_modules/.bin/hyperframes preview media/geometry` after setup and the first render.
+
+The shot log identifies the revision containing both the composition and the CLI. To reproduce the compact publication copy and poster after rendering, run
+
+```bash
+ffmpeg -i media/renders/geometry.mp4 -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart media/renders/web.mp4
+ffmpeg -ss 7.7 -i media/renders/web.mp4 -frames:v 1 media/renders/poster.png
+```
 
 ## Record continuously
 
@@ -14,7 +21,7 @@ For each working milestone record a 10–20 second clean action plus a longer un
 
 | Phase | Capture |
 |---|---|
-| 00 | Full-resolution sheet, first window, six windows, coverage complete |
+| 00 | Circuit detail, six separated tiles, full sheet coverage |
 | 01–02 | Label an instance, hold out its parent project, line up a rotated crop with the original |
 | 03–04 | One real missed fixture, fix on the same validation sheet, tile seam and two adjacent fixtures |
 | 05 | Choose a legend crop, display matches, reject a misleading candidate and reveal a missed fixture |
