@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PlanSight · Proposed electrical takeoff",
+    "output": ".archify/system/system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "sheet",
+      "type": "external",
+      "label": "Drawing",
+      "sublabel": "PDF or scan",
+      "detail": "The estimator selects a sheet and marks the legend or supplies a symbol crop."
+    },
+    {
+      "id": "ingest",
+      "type": "backend",
+      "label": "Ingestion",
+      "sublabel": "Page validation",
+      "detail": "Reject malformed or oversized pages before decoding. Preserve the page transform."
+    },
+    {
+      "id": "reject",
+      "type": "external",
+      "label": "Input error",
+      "sublabel": "Specific reason",
+      "detail": "An unreadable drawing must never appear as an empty estimate."
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Page jobs",
+      "sublabel": "Retry by page",
+      "detail": "Key each job by document digest, page, preprocessing and model revision."
+    },
+    {
+      "id": "vision",
+      "type": "backend",
+      "label": "Detector",
+      "sublabel": "Overlapping tiles",
+      "detail": "Map detections back into sheet coordinates and merge duplicate boxes across seams."
+    },
+    {
+      "id": "legend",
+      "type": "backend",
+      "label": "Legend reader",
+      "sublabel": "OCR and crops",
+      "detail": "Extract reference symbols and text separately. Exclude legend instances from counts."
+    },
+    {
+      "id": "match",
+      "type": "backend",
+      "label": "Symbol matching",
+      "sublabel": "Scores and boxes",
+      "detail": "Combine candidate evidence with visual similarity. Mark unfamiliar symbols for review."
+    },
+    {
+      "id": "review",
+      "type": "frontend",
+      "label": "Estimator review",
+      "sublabel": "Correct and approve",
+      "detail": "Inspect each source crop, add misses and resolve uncertain matches before approving."
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Review log",
+      "sublabel": "Versioned edits",
+      "detail": "Keep model predictions and reviewer edits separate. Editing invalidates approval."
+    },
+    {
+      "id": "export",
+      "type": "external",
+      "label": "Takeoff CSV",
+      "sublabel": "Approved revision",
+      "detail": "Every exported row links back to supporting sheet locations and the signed-off revision."
+    }
+  ],
+  "connections": [
+    {
+      "id": "sheet-ingest",
+      "from": "sheet",
+      "to": "ingest",
+      "label": "Upload",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ingest-reject",
+      "from": "ingest",
+      "to": "reject",
+      "label": "Invalid"
+    },
+    {
+      "id": "ingest-queue",
+      "from": "ingest",
+      "to": "queue",
+      "label": "Valid",
+      "variant": "emphasis"
+    },
+    {
+      "id": "queue-vision",
+      "from": "queue",
+      "to": "vision",
+      "label": "Page",
+      "variant": "emphasis"
+    },
+    {
+      "id": "queue-legend",
+      "from": "queue",
+      "to": "legend",
+      "label": "Legend crop"
+    },
+    {
+      "id": "legend-match",
+      "from": "legend",
+      "to": "match",
+      "label": "References"
+    },
+    {
+      "id": "vision-match",
+      "from": "vision",
+      "to": "match",
+      "label": "Candidates",
+      "variant": "emphasis"
+    },
+    {
+      "id": "match-review",
+      "from": "match",
+      "to": "review",
+      "label": "Proposals",
+      "variant": "emphasis"
+    },
+    {
+      "id": "review-store",
+      "from": "review",
+      "to": "store",
+      "label": "Save edits",
+      "variant": "emphasis"
+    },
+    {
+      "id": "store-export",
+      "from": "store",
+      "to": "export",
+      "label": "Approved only",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Sheet coordinates",
+      "items": [
+        "An object on a tile seam should count once.",
+        "A symbol inside the legend is a reference."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Release rule",
+      "items": [
+        "An unresolved review blocks export.",
+        "A failed page stays visible until retried."
+      ]
+    }
+  ]
+}

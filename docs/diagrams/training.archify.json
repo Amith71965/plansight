@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PlanSight · Proposed model evaluation",
+    "output": ".archify/training/training.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "data",
+      "type": "external",
+      "label": "Drawings",
+      "sublabel": "Rights and labels",
+      "detail": "Record source, rights and allowed uses separately for training, public demos and weight distribution."
+    },
+    {
+      "id": "split",
+      "type": "backend",
+      "label": "Project split",
+      "sublabel": "Group before tiling",
+      "detail": "Keep duplicate scans, revisions, generated variants and every tile from a project together."
+    },
+    {
+      "id": "hold",
+      "type": "database",
+      "label": "Sealed test set",
+      "sublabel": "Unseen projects",
+      "detail": "Keep real drawings separate from synthetic results. Open after selection and threshold freeze."
+    },
+    {
+      "id": "train",
+      "type": "backend",
+      "label": "Training",
+      "sublabel": "Detector and matcher",
+      "detail": "Start with a small detector. Train the matcher on positive pairs and hard negatives."
+    },
+    {
+      "id": "val",
+      "type": "backend",
+      "label": "Validation",
+      "sublabel": "Select thresholds",
+      "detail": "Compare whole-sheet and tiled inference on validation projects. Freeze the chosen configuration."
+    },
+    {
+      "id": "eval",
+      "type": "backend",
+      "label": "Final evaluation",
+      "sublabel": "Counts and latency",
+      "detail": "Measure count error per class per sheet, missed symbols, duplicate counts and end-to-end latency."
+    },
+    {
+      "id": "report",
+      "type": "database",
+      "label": "Run records",
+      "sublabel": "Metrics and failures",
+      "detail": "Preserve split digest, configuration, seed, checkpoints, environment and error examples."
+    },
+    {
+      "id": "registry",
+      "type": "cloud",
+      "label": "Model registry",
+      "sublabel": "Approved artifacts",
+      "detail": "Only promote a candidate after checking release rights, regression limits and runtime parity."
+    },
+    {
+      "id": "serve",
+      "type": "backend",
+      "label": "Inference worker",
+      "sublabel": "Pinned revision",
+      "detail": "Run a canary and restore the last approved version on regression."
+    }
+  ],
+  "connections": [
+    {
+      "id": "data-split",
+      "from": "data",
+      "to": "split",
+      "label": "Eligible",
+      "variant": "emphasis"
+    },
+    {
+      "id": "split-hold",
+      "from": "split",
+      "to": "hold",
+      "label": "Test"
+    },
+    {
+      "id": "split-train",
+      "from": "split",
+      "to": "train",
+      "label": "Train",
+      "variant": "emphasis"
+    },
+    {
+      "id": "split-val",
+      "from": "split",
+      "to": "val",
+      "label": "Validation"
+    },
+    {
+      "id": "train-val",
+      "from": "train",
+      "to": "val",
+      "label": "Weights",
+      "variant": "emphasis"
+    },
+    {
+      "id": "val-eval",
+      "from": "val",
+      "to": "eval",
+      "label": "Frozen run",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hold-eval",
+      "from": "hold",
+      "to": "eval",
+      "label": "Blind labels"
+    },
+    {
+      "id": "eval-report",
+      "from": "eval",
+      "to": "report",
+      "label": "All runs"
+    },
+    {
+      "id": "eval-registry",
+      "from": "eval",
+      "to": "registry",
+      "label": "Pass + rights",
+      "variant": "emphasis"
+    },
+    {
+      "id": "registry-serve",
+      "from": "registry",
+      "to": "serve",
+      "label": "Deploy",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "No project leakage",
+      "items": [
+        "Assign a project before cropping or augmentation.",
+        "Hold out unseen glyph families for matching tests."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Promotion",
+      "items": [
+        "Keep failed runs in the report.",
+        "Retain the previous model for rollback."
+      ]
+    }
+  ]
+}
