@@ -21,8 +21,8 @@ class IdentityTests(unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
 
-    def check(self):
-        return subprocess.run(["bash", str(SCRIPT)], cwd=self.root, capture_output=True).returncode
+    def check(self, *args):
+        return subprocess.run(["bash", str(SCRIPT), *args], cwd=self.root, capture_output=True).returncode
 
     def test_owner_only_passes(self):
         self.assertEqual(self.check(), 0)
@@ -39,3 +39,10 @@ class IdentityTests(unittest.TestCase):
     def test_foreign_author_fails(self):
         self.git("commit", "--allow-empty", "-qm", "Other", "--author", "Test <test@example.invalid>")
         self.assertNotEqual(self.check(), 0)
+
+    def test_history_only_checks_the_requested_revision_without_runner_identity(self):
+        self.git("config", "user.email", "runner@example.invalid")
+        self.git("commit", "--allow-empty", "-qm", "Synthetic merge")
+        self.assertEqual(self.check("--history", "HEAD~1"), 0)
+        self.assertNotEqual(self.check("--history", "HEAD"), 0)
+        self.assertNotEqual(self.check("--history", "missing"), 0)
