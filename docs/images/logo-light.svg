@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<title>PlanSight</title>
-<path d="M6 24V6H24 M40 6H58V24 M58 40V58H40 M24 58H6V40" stroke="#007b65" stroke-width="5" fill="none"/>
-<circle cx="32" cy="32" r="9" fill="#007b65"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+  <title>PlanSight</title>
+  <path fill="#0B1735" d="M7 2H93V68H61V57H80V15H21V57H38V68H26V98H7Z"/>
+  <path fill="#00ABAA" d="M33 57V29H38A28 28 0 0 1 66 57H61A23 23 0 0 0 38 34V57Z"/>
 </svg>

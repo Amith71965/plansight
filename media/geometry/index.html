@@ -2,81 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PlanSight · Full-sheet coverage</title>
+<title>Sheet geometry · E-101</title>
 <script src="gsap.min.js"></script>
 <script src="windows.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c1b25;color:#f1f5ef;font-family:Arial,sans-serif}
-#geometry{width:1920px;height:1080px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#1a3743 0%,#0b1c27 66%)}
-header{position:absolute;top:117px;left:142px;right:142px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #47616a;padding-bottom:28px}
-.brand{font-weight:700;font-size:36px;letter-spacing:-1px;display:flex;align-items:center;gap:18px}
-.meta,small,#readout{font:22px 'DejaVu Sans Mono',monospace;letter-spacing:2px;color:#a9c3cd}
-#intro{position:absolute;left:142px;top:316px;width:515px}
-h1{font-size:86px;line-height:1.03;letter-spacing:-4px;font-weight:600;margin:0 0 40px}
-em{font-style:normal;color:#77e6c4}
-p{font-size:31px;line-height:1.38;color:#c6d7db;margin:0;width:480px}
-#readout{position:absolute;left:144px;bottom:163px;color:#77e6c4;font-size:25px}
-#sheet{position:absolute;right:142px;top:245px;width:1070px;height:685px;box-shadow:0 24px 80px #020d1650;background:#f3f3ed}
-#plan{display:block;width:100%;height:100%}
+* { margin: 0; }
+body { background: #030e16; }
+#geometry { width: 1920px; height: 1080px; position: relative; overflow: hidden; }
 </style>
 </head>
 <body>
-<main id="geometry" data-composition-id="geometry" data-width="1920" data-height="1080" data-start="0" data-duration="9">
-<header><div class="brand"><svg width="45" height="45" viewBox="0 0 48 48"><path d="M2 18V2H18 M30 2H46V18 M46 30V46H30 M18 46H2V30" stroke="#77e6c4" stroke-width="4" fill="none"/><circle cx="24" cy="24" r="7" fill="#77e6c4"/></svg>PlanSight</div><span class="meta">SHEET GEOMETRY &nbsp; / &nbsp; SYNTHETIC EXAMPLE</span></header>
-<section id="intro"><h1>One sheet.<br><em>Six tiles.</em></h1>
-<p>Overlapping windows preserve the original pixel scale, right to the edge.</p></section>
-<div id="readout">2,500 × 1,600 PX</div>
-<section id="sheet">
-<svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2500 1600">
-<defs>
-<pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#ced5d4" stroke-width="1.4" fill="none"/></pattern>
-<g id="lamp" fill="none" stroke="#273f4b" stroke-width="4"><circle r="27"/><path d="M-19 -19L19 19M-19 19L19 -19"/></g>
-<g id="door" fill="none" stroke="#506a72" stroke-width="4"><path d="M0 0V-135A135 135 0 0 1 135 0"/></g>
-<g id="socket" fill="#f3f3ed" stroke="#364d56" stroke-width="4"><circle r="15"/><path d="M-6 -22V22M6 -22V22"/></g>
-</defs>
-<rect width="2500" height="1600" fill="url(#grid)"/>
-<g data-layout-allow-occlusion stroke="#64797e" stroke-width="2.8" fill="none"><rect x="60" y="60" width="2380" height="1480"/><path d="M190 175V96M840 175V96M1580 175V96M2310 175V96M175 132H2325M115 225V1350M80 225H166M80 1350H166M190 1420H2310"/></g>
-<g data-layout-allow-occlusion stroke="#1f3744" fill="none" stroke-width="20"><path d="M190 225H2310V1350H190ZM840 225V785M1580 225V785M190 785H540M675 785H1110M1245 785H1850M1985 785H2310M190 985H480M615 985H1270M1405 985H1925M2060 985H2310M950 985V1350M1720 985V1350"/></g>
-<g stroke="#f3f3ed" stroke-width="11"><path d="M335 225H670M1010 225H1410M1730 225H2170M325 1350H690M1140 1350H1545M1880 1350H2140"/></g>
-<use href="#door" x="540" y="785"/><use href="#door" x="1110" y="785"/><use href="#door" x="1850" y="785"/>
-<g transform="translate(0 1970) scale(1 -1)"><use href="#door" x="480" y="985"/><use href="#door" x="1270" y="985"/><use href="#door" x="1925" y="985"/></g>
-<g id="fixtures"></g>
-<g fill="#425c65" font-size="28" font-family="monospace" text-anchor="middle"><text x="500" y="119">6 500</text><text x="1210" y="119">7 400</text><text x="2060" y="119">7 300</text><text x="500" y="532">OFFICE 01</text><text x="1210" y="532">MEETING</text><text x="2045" y="532">OFFICE 02</text></g>
-<g font-family="monospace" font-size="34" fill="#1f3744"><text x="190" y="1495">E-101    /    LIGHTING PLAN</text><text x="2070" y="1495">STUDY 01</text></g>
-<g data-layout-allow-occlusion id="tiles"></g>
-</svg></section>
+<main id="geometry" data-composition-id="geometry" data-width="1920" data-height="1080" data-fps="30" data-start="0" data-duration="14">
+  <canvas id="drawing" width="1920" height="1080" aria-label="A synthetic lighting plan separates into six overlapping windows and fits back together."></canvas>
+  <audio id="score" class="clip" data-start="0" data-duration="14" data-track-index="1" src="score.wav"></audio>
 </main>
+<script src="drafting.js"></script>
+<script src="camera.js"></script>
 <script>
-const ns="http://www.w3.org/2000/svg";
-function append(group,tag,attrs){
-  const el=document.createElementNS(ns,tag);
-  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
-  document.getElementById(group).appendChild(el);
-  return el;
-}
-for(const xs of [[350,670],[1030,1390],[1750,2140]]){
-  for(const y of [375,640,1160]){
-    append("fixtures","path",{d:"M"+xs[0]+" "+y+" Q"+((xs[0]+xs[1])/2)+" "+(y-90)+" "+xs[1]+" "+y,stroke:"#536f7a",fill:"none","stroke-width":3,"stroke-dasharray":"9 6"});
-    for(const x of xs)append("fixtures","use",{href:"#lamp",x,y});
-  }
-  for(const x of xs)append("fixtures","use",{href:"#socket",x,y:255});
-}
-for(const x of [360,800,1240,1680,2120])append("fixtures","use",{href:"#lamp",x,y:885});
-const tl=gsap.timeline({paused:true});
-tl.from("#intro",{y:35,opacity:0,duration:.6,ease:"power2.out"},.12)
-  .from("#sheet",{x:60,opacity:0,duration:.65,ease:"power3.out"},.15);
-window.example.windows.forEach(([x,y,r,b],i)=>{
-  const box=append("tiles","rect",{x:x+6,y:y+6,width:r-x-12,height:b-y-12,fill:"#08b98a","fill-opacity":.21,stroke:"#00816b","stroke-width":12});
-  const stamp=append("tiles","text",{x:x+[133,37,157][i%3],y:y+47,fill:"#005447","font-size":42,"font-family":"monospace","font-weight":700});
-  stamp.textContent=String(i+1).padStart(2,"0");
-  const start=1.1+i*.86;
-  tl.fromTo([box,stamp],{opacity:0},{opacity:1,duration:.25},start)
-    .to(box,{attr:{"fill-opacity":.08,"stroke-width":6},duration:.4},start+.48);
-});
-tl.to("#readout",{opacity:0,duration:.22},6.5)
-  .set("#readout",{textContent:"6 WINDOWS  /  FULL COVERAGE"},6.75)
-  .to("#readout",{opacity:1,duration:.35},6.8)
-  .to("#sheet",{opacity:1,duration:.1},8.9);
-window.__timelines=window.__timelines||{};
-window.__timelines.geometry=tl;
-</script></body></html>
+const clock = { seconds: 0 };
+const tl = gsap.timeline({paused: true});
+tl.to(clock, {seconds: 14, duration: 14, ease: "none", onUpdate: () => drawFrame(clock.seconds)});
+window.__timelines = window.__timelines || {};
+window.__timelines.geometry = tl;
+window.addEventListener("hf-seek", e => drawFrame(e.detail.time));
+drawFrame(0);
+</script>
+</body>
+</html>

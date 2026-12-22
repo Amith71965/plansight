@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-  <img src="docs/images/logo-light.svg" alt="PlanSight viewfinder" width="82" height="82">
+  <img src="docs/images/logo-light.svg" alt="PlanSight floor plan monogram" width="82" height="82">
 </picture>
 
 # PlanSight
