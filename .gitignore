@@ -38,3 +38,8 @@ media/renders/
 *.webm
 *.wav
 *.log
+media/geometry/gsap.min.js
+media/geometry/windows.js
+media/geometry/.hyperframes/
+media/geometry/.cache/
+!docs/images/geometry.mp4
