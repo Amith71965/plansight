@@ -4,6 +4,21 @@ import sys
 
 
 PATCHES = [
+    ("try { box = element.getBBox(); } catch (_) { return null; }",
+     """try {
+              var bounds = element.getBBox();
+              var xs = [], ys = [];
+              for (var x of [bounds.x, bounds.x + bounds.width]) {
+                for (var y of [bounds.y, bounds.y + bounds.height]) {
+                  var corner = pointInRoot(element, new DOMPoint(x, y));
+                  xs.push(corner.x);
+                  ys.push(corner.y);
+                }
+              }
+              box = {x: Math.min(...xs), y: Math.min(...ys)};
+              box.width = Math.max(...xs) - box.x;
+              box.height = Math.max(...ys) - box.y;
+            } catch (_) { return null; }"""),
     (''':root, [data-theme="dark"], [data-theme="light"] {''',
      '''.diagram-container > svg {
         transform: none !important;
@@ -41,4 +56,4 @@ def patch(page):
 
 if __name__ == "__main__":
     source, destination = map(Path, sys.argv[1:])
-    destination.write_text(patch(source.read_text()))
+    destination.write_text(patch(source.read_text(encoding="utf-8")), encoding="utf-8")

@@ -10818,7 +10818,20 @@ serve · Inference worker — Run a canary and restore the last approved version
             var wrapper = element.closest('[data-node-id]');
             if (!wrapper) return null;
             var box;
-            try { box = element.getBBox(); } catch (_) { return null; }
+            try {
+              var bounds = element.getBBox();
+              var xs = [], ys = [];
+              for (var x of [bounds.x, bounds.x + bounds.width]) {
+                for (var y of [bounds.y, bounds.y + bounds.height]) {
+                  var corner = pointInRoot(element, new DOMPoint(x, y));
+                  xs.push(corner.x);
+                  ys.push(corner.y);
+                }
+              }
+              box = {x: Math.min(...xs), y: Math.min(...ys)};
+              box.width = Math.max(...xs) - box.x;
+              box.height = Math.max(...ys) - box.y;
+            } catch (_) { return null; }
             var painted = element.querySelector('[class*="c-"]') || element;
             var computed = getComputedStyle(painted);
             var windows = sequence && sequence.nodes[wrapper.getAttribute('data-node-id')];

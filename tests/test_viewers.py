@@ -5,7 +5,7 @@ import unittest
 
 class ViewerTests(unittest.TestCase):
     def setUp(self):
-        self.pages = [(Path(__file__).resolve().parents[1] / f"docs/interactive/{name}.html").read_text()
+        self.pages = [(Path(__file__).resolve().parents[1] / f"docs/interactive/{name}.html").read_text(encoding="utf-8")
                       for name in ("system", "training")]
 
     def test_print_resets_camera_and_overrides_preset(self):
@@ -24,3 +24,8 @@ class ViewerTests(unittest.TestCase):
         for page in self.pages:
             click = page.split("kindsRoot.addEventListener('click'", 1)[1].split("});", 1)[0]
             self.assertTrue(".focus()" in click)
+
+    def test_webm_maps_moved_nodes_to_root_coordinates(self):
+        for page in self.pages:
+            nodes = page.split("var nodeSelector =", 1)[1].split("var painted", 1)[0]
+            self.assertTrue("pointInRoot(element, new DOMPoint(" in nodes)

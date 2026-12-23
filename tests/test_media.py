@@ -25,7 +25,7 @@ class MediaTests(unittest.TestCase):
         scene = ROOT / "media/geometry"
         for source in [scene / "index.html", *scene.glob("*.js")]:
             if source.name != "gsap.min.js":
-                self.assertNotRegex(source.read_text(), r"(?i)plansight|logo-(dark|light)|M2 18V2H18")
+                self.assertNotRegex(source.read_text(encoding="utf-8"), r"(?i)plansight|logo-(dark|light)|M2 18V2H18")
 
     def test_render_preserves_explicit_browser_with_cached_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:

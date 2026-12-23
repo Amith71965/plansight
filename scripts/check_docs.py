@@ -7,7 +7,7 @@ from xml.etree import ElementTree
 
 root = Path(__file__).resolve().parents[1]
 for file in [root / name for name in ("README.md", "WORKFLOW.md", "ROADMAP.md", "media/README.md")]:
-    for ref in re.findall(r'(?:\]\(|src="|srcset=")([^")\s]+)', file.read_text()):
+    for ref in re.findall(r'(?:\]\(|src="|srcset=")([^")\s]+)', file.read_text(encoding="utf-8")):
         if ref.startswith(("https://", "http://", "#")):
             continue
         target = (file.parent / ref.split("#")[0]).resolve()
@@ -15,9 +15,9 @@ for file in [root / name for name in ("README.md", "WORKFLOW.md", "ROADMAP.md", 
             raise SystemExit(f"Broken link in {file.name}: {ref}")
 for name in ("system", "training"):
     diagram = root / "docs" / "diagrams"
-    spec = json.loads((diagram / f"{name}.archify.json").read_text())
+    spec = json.loads((diagram / f"{name}.archify.json").read_text(encoding="utf-8"))
     svg = ElementTree.parse(diagram / f"{name}.svg")
-    html = (root / "docs" / "interactive" / f"{name}.html").read_text()
+    html = (root / "docs" / "interactive" / f"{name}.html").read_text(encoding="utf-8")
     image = (diagram / f"{name}.png").read_bytes()
     if not image.startswith(b"\x89PNG\r\n\x1a\n") or len(image) < 1024:
         raise SystemExit(f"Missing PNG for {name}")

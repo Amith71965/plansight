@@ -19,7 +19,7 @@ An electrical takeoff research project for large plans, changing symbol legends 
 
 ![Stage](https://img.shields.io/badge/stage-foundation-047864?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-22-047864?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-23-047864?style=flat-square)
 
 [<img src="docs/images/geometry.png" alt="An original electrical drawing covered by six overlapping windows" width="900">](docs/images/geometry.mp4)
 
@@ -47,7 +47,7 @@ A small fixture can disappear when a whole drawing is resized for a detector. Pl
 |---|---|
 | Coverage | 704 combinations of small sheet dimensions and overlaps, with every pixel covered and no duplicate window |
 | Geometry example | 2,500 × 1,600 pixels → six 1,024 × 1,024 windows with at least 128 pixels of overlap |
-| Automated checks | 22 tests across geometry, CLI output, publishing, media and offline viewers |
+| Automated checks | 23 tests across geometry, CLI output, publishing, media and offline viewers |
 | Architecture | Both proposed diagrams passed Archify validation, delivery, output inspection and browser checks |
 
 <details>
