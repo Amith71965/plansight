@@ -1,2 +1,3 @@
 phase,source_commit,scene,asset,rights,status,duration_seconds
 00,55057dd,Synthetic sheet and six overlapping windows,../docs/images/geometry.mp4,original vector plan and synthesized score,reviewed,14
+01,1b11f96,Labels and a rejected train/test assignment,../docs/images/pilot.mp4,original synthetic training pair and synthesized score,reviewed,14

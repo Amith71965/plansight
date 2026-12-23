@@ -45,3 +45,22 @@ class MediaTests(unittest.TestCase):
                     ["bash", "scripts/clip.sh"], cwd=root, text=True,
                     env={**os.environ, "HYPERFRAMES_BROWSER_PATH": choice})
                 self.assertEqual(result.strip().splitlines()[-1], choice or str(root / ".cache/tmp/chromium"))
+
+    def test_shot_log_connects_each_phase_to_a_reviewed_film(self):
+        import csv
+
+        with (ROOT / "media/shots.csv").open(encoding="utf-8") as file:
+            shots = {row["phase"]: row for row in csv.DictReader(file)}
+        for phase, scene in [("00", "geometry"), ("01", "pilot")]:
+            self.assertIn(phase, shots)
+            shot = shots[phase]
+            self.assertRegex(shot["source_commit"], r"^[0-9a-f]{7,40}$")
+            self.assertEqual(shot["status"], "reviewed")
+            self.assertTrue(shot["rights"])
+            video = (ROOT / "media" / shot["asset"]).resolve()
+            self.assertEqual(video, ROOT / "docs/images" / (scene + ".mp4"))
+            with video.open("rb") as stream:
+                self.assertEqual(stream.read(8)[4:], b"ftyp")
+            html = (ROOT / "media" / scene / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'data-duration="{shot["duration_seconds"]}"', html)
+            self.assertNotIn("plansight", html.lower())

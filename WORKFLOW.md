@@ -11,15 +11,14 @@ cd ~
 gh auth status || gh auth login --hostname github.com --git-protocol https --web
 gh repo clone Amith71965/plansight ~/plansight
 cd ~/plansight
-gh pr checkout 1
 bash scripts/local-setup.sh
 source .venv/bin/activate
 make demo
 ```
 
-After PR 1 merges, check out `main` and skip `gh pr checkout 1`. The bootstrap checks the signed-in account and numeric ID, sets local Git identity, audits the current branch, creates the virtual environment, runs all checks and lists local tools. Use `make setup PYTHON=python3.12` when selecting another installed interpreter. Activate in every new shell. Make targets explicitly call the project interpreter.
+The bootstrap checks the signed-in account and numeric ID, sets local Git identity, audits the current branch, creates the virtual environment, runs all checks and lists local tools. Use `make setup PYTHON=python3.12` when selecting another installed interpreter. Activate in every new shell. Make targets explicitly call the project interpreter.
 
-Use `.venv/bin/python -m pip` or `uv pip install --python .venv/bin/python` for future Python packages. Keep caches under `.cache/`, Node dependencies under the relevant project directory and model assets under `artifacts/`. Add dependencies when a test needs them. Pin and commit lockfiles per runtime. Do not install globally, commit environments, or send credentials through chat. Phase 0 Python requires only the standard library.
+Use `.venv/bin/python -m pip` or `uv pip install --python .venv/bin/python` for future Python packages. Keep caches under `.cache/`, Node dependencies under the relevant project directory and model assets under `artifacts/`. Add dependencies when a test needs them. Pin and commit lockfiles per runtime. Do not install globally, commit environments, or send credentials through chat. The geometry and dataset commands require only the Python standard library.
 
 ## One phase at a time
 
@@ -31,6 +30,8 @@ Use `.venv/bin/python -m pip` or `uv pip install --python .venv/bin/python` for 
 6. After approval, fast-forward locally when the base is an ancestor and branch rules permit it. If the base changed, integrate it on the topic branch using an owner-authored merge, verify again and obtain review. Preserve individual commits and check the PR closed as merged. Never force-push. Use a reviewed revert commit if a release regresses.
 
 ### Example for Phase 1
+
+The branch and [PR #3](https://github.com/Amith71965/plansight/pull/3) already exist. For review, use `gh pr checkout 3`, `make verify` and `make pilot`. The sequence below illustrates how to start a new phase with its own branch and issue.
 
 ```bash
 git switch main

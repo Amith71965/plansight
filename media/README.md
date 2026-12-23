@@ -2,11 +2,15 @@
 
 The [first composition](geometry/index.html) uses the output of `python -m plansight`. Its original vector lighting plan illustrates geometry. No box or count in this clip comes from a detector. The 14-second insert follows a circuit, separates the six windows and returns them to their source positions. The original synthesized score comes from `geometry/score.py`. The clip and poster contain no project branding.
 
+The [split audit](../docs/images/pilot.mp4) follows a single training pair. [The capture script](../scripts/capture_pilot.py) checks the source hashes, frozen digest and demo permissions. It then tries a deliberately invalid split and supplies the real error and annotation coordinates to the [second composition](pilot/index.html). Both films are unbranded. See the [geometry review](geometry/REVIEW.md) and [pilot review](pilot/REVIEW.md) for playback checks.
+
 ## Repeat the render
 
 Use Node 24, npm, FFmpeg and a compatible Chrome or Chromium browser. With the project virtual environment ready, run `make media-setup` and `make clip`. The latter produces `media/renders/geometry.mp4`. Inspect timing and text at the start, middle and end. Set `HYPERFRAMES_BROWSER_PATH` if Chrome is outside the standard search path. The Linux build used a project-local headless Chromium. The browser binary stays outside Git. Edit the composition locally with `.cache/tools/node_modules/.bin/hyperframes preview media/geometry` after setup and the first render.
 
-The shot log identifies the revision containing both the composition and the CLI. To reproduce the compact publication copy and poster after rendering, run
+After the same project-local setup, run `make pilot-preview` to assemble the training pair, score and template in `media/renders/pilot/`. Preview it with `.cache/tools/node_modules/.bin/hyperframes preview media/renders/pilot`. Run `make pilot-clip` to build and render `media/renders/pilot.mp4` at 30 fps.
+
+The shot log identifies the source revision for each film. To reproduce the compact geometry publication copy and poster after rendering, run
 
 ```bash
 ffmpeg -i media/renders/geometry.mp4 -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart media/renders/web.mp4

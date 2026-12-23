@@ -6,7 +6,10 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 root = Path(__file__).resolve().parents[1]
-for file in [root / name for name in ("README.md", "WORKFLOW.md", "ROADMAP.md", "media/README.md")]:
+documents = ("README.md", "WORKFLOW.md", "ROADMAP.md", "media/README.md",
+             "docs/dataset/README.md", "docs/dataset/verification.md")
+for name in documents:
+    file = root / name
     for ref in re.findall(r'(?:\]\(|src="|srcset=")([^")\s]+)', file.read_text(encoding="utf-8")):
         if ref.startswith(("https://", "http://", "#")):
             continue
