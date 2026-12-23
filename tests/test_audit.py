@@ -72,3 +72,16 @@ class AuditTests(unittest.TestCase):
             self.assertNotEqual(failure.returncode, 0)
             self.assertIn("permission", failure.stderr)
             self.assertNotIn("Traceback", failure.stderr)
+
+    def test_frozen_digest_rejects_silent_reassignment(self):
+        digest = json.loads(self.run_audit().stdout)["digest"]
+        self.assertEqual(self.run_audit("--expect-digest", digest).returncode, 0)
+        self.pages[0]["split"] = "validation"
+        failure = self.run_audit("--expect-digest", digest)
+        self.assertNotEqual(failure.returncode, 0)
+        self.assertIn("digest mismatch", failure.stderr)
+
+    def test_duplicate_permission_keys_are_not_silently_overwritten(self):
+        from plansight.audit import unique_keys
+        with self.assertRaisesRegex(ValueError, "duplicate JSON"):
+            json.loads('{"asset":1,"asset":2}', object_pairs_hook=unique_keys)

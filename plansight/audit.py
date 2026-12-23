@@ -56,6 +56,7 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("permissions", type=Path)
     parser.add_argument("--use", choices=sorted(USES), help="Require this use on every page")
+    parser.add_argument("--expect-digest", help="Reject drift from the reviewed manifest digest")
     args = parser.parse_args()
     try:
         rows = read_manifest(args.manifest)
@@ -63,6 +64,8 @@ def main():
         result = audit(rows, grants, args.use)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
+    if args.expect_digest is not None and result["digest"] != args.expect_digest:
+        parser.error("manifest digest mismatch")
     print(json.dumps(result, sort_keys=True))
 
 

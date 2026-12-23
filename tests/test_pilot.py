@@ -97,3 +97,21 @@ class PilotTests(unittest.TestCase):
 
         for name in ("manifest.jsonl", "summary.json", "rights.json", "contact.svg"):
             self.assertEqual((self.root / name).read_bytes(), (FROZEN / name).read_bytes(), name)
+
+    def test_in_process_audit_and_pilot_report_same_digest(self):
+        import contextlib
+        import io
+        import sys
+        from unittest.mock import patch
+        from plansight import audit as audit_cli, pilot
+
+        def capture(main, *args):
+            stream = io.StringIO()
+            with patch.object(sys, "argv", ["pilot", *args]), contextlib.redirect_stdout(stream):
+                main()
+            return json.loads(stream.getvalue())
+
+        summary = capture(pilot.main)
+        report = capture(audit_cli.main, str(self.root / "manifest.jsonl"),
+                         str(self.root / "rights.json"), "--expect-digest", summary["digest"])
+        self.assertEqual(report["digest"], summary["digest"])
