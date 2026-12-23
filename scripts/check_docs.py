@@ -13,7 +13,7 @@ for file in [root / name for name in ("README.md", "WORKFLOW.md", "ROADMAP.md", 
         target = (file.parent / ref.split("#")[0]).resolve()
         if not target.is_relative_to(root) or not target.exists():
             raise SystemExit(f"Broken link in {file.name}: {ref}")
-for name in ("system", "training"):
+for name in ("system", "training", "pilot"):
     diagram = root / "docs" / "diagrams"
     spec = json.loads((diagram / f"{name}.archify.json").read_text(encoding="utf-8"))
     svg = ElementTree.parse(diagram / f"{name}.svg")

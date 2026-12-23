@@ -1,4 +1,4 @@
-"""Apply compatibility fixes to Archify 3.4 output before publishing the viewers."""
+"""Apply compatibility fixes to Archify 3.2 and 3.4 output before publishing the viewers."""
 from pathlib import Path
 import sys
 
@@ -45,6 +45,13 @@ PATCHES = [
 
 
 def patch(page):
+    # Version 3.2 inlines the node query and lacks the sequence branch.
+    legacy = """var nodes = Array.prototype.slice.call(root.querySelectorAll('[data-node-id][data-animate="node"]')).map(function (element, index) {"""
+    if legacy in page:
+        page = page.replace(legacy, """var nodeSelector = '[data-animate="node"]';
+          var nodes = Array.prototype.slice.call(root.querySelectorAll(nodeSelector)).map(function (element, index) {
+            var wrapper = element.closest('[data-node-id]');
+            if (!wrapper) return null;""")
     for old, new in PATCHES:
         if page.count(new) == 1:
             continue

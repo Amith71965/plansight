@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PlanSight · Synthetic dataset audit",
+    "output": ".archify/pilot/pilot.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/Amith71965/plansight.git",
+      "revision": "302cd8b183ed74b57849a0c91caeebdbaa78fc27"
+    }
+  },
+  "components": [
+    {
+      "id": "seeds",
+      "type": "external",
+      "label": "Project plan",
+      "sublabel": "12 layout seeds",
+      "pos": [
+        42,
+        40
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/pilot.py",
+          "line": 14,
+          "end_line": 22
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "type": "backend",
+      "label": "Pilot builder",
+      "sublabel": "Clean and grain",
+      "pos": [
+        375,
+        40
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/pilot.py",
+          "line": 119,
+          "end_line": 147
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "type": "database",
+      "label": "Pilot files",
+      "sublabel": "SVG and JSON",
+      "pos": [
+        708,
+        40
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/pilot.py",
+          "line": 127,
+          "end_line": 147
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "type": "backend",
+      "label": "Verification",
+      "sublabel": "Page and label bytes",
+      "pos": [
+        708,
+        222
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/pilot.py",
+          "line": 150,
+          "end_line": 164
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "type": "security",
+      "label": "Rights audit",
+      "sublabel": "Grant per pair",
+      "pos": [
+        375,
+        222
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/audit.py",
+          "line": 29,
+          "end_line": 51
+        }
+      ]
+    },
+    {
+      "id": "groups",
+      "type": "security",
+      "label": "Split checks",
+      "sublabel": "Reject leakage",
+      "pos": [
+        42,
+        222
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/manifest.py",
+          "line": 48,
+          "end_line": 70
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "backend",
+      "label": "Reproduction",
+      "sublabel": "Four files",
+      "pos": [
+        375,
+        404
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/pilot.py",
+          "line": 167,
+          "end_line": 179
+        }
+      ]
+    },
+    {
+      "id": "frozen",
+      "type": "database",
+      "label": "Frozen pilot",
+      "sublabel": "Reviewed snapshot",
+      "pos": [
+        42,
+        404
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/pilot.py",
+          "line": 175,
+          "end_line": 179
+        }
+      ]
+    },
+    {
+      "id": "counts",
+      "type": "external",
+      "label": "Audit result",
+      "sublabel": "Counts and digest",
+      "pos": [
+        708,
+        404
+      ],
+      "size": [
+        182,
+        82
+      ],
+      "sources": [
+        {
+          "path": "plansight/pilot.py",
+          "line": 175,
+          "end_line": 179
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "seeds-build",
+      "from": "seeds",
+      "to": "build",
+      "label": "Assign split"
+    },
+    {
+      "id": "build-pages",
+      "from": "build",
+      "to": "pages",
+      "label": "Write pairs"
+    },
+    {
+      "id": "pages-verify",
+      "from": "pages",
+      "to": "verify",
+      "label": "Read files"
+    },
+    {
+      "id": "verify-audit",
+      "from": "verify",
+      "to": "audit",
+      "label": "Check uses"
+    },
+    {
+      "id": "audit-groups",
+      "from": "audit",
+      "to": "groups",
+      "label": "Validate"
+    },
+    {
+      "id": "verify-compare",
+      "from": "verify",
+      "to": "compare",
+      "label": "Summary"
+    },
+    {
+      "id": "frozen-compare",
+      "from": "frozen",
+      "to": "compare",
+      "label": "Expected"
+    },
+    {
+      "id": "compare-counts",
+      "from": "compare",
+      "to": "counts",
+      "label": "Exact match"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Split before rendering",
+      "items": [
+        "Clean and noisy pages share one project.",
+        "Validation uses a separate symbol style."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "What the check proves",
+      "items": [
+        "The four public files reproduce exactly.",
+        "Real drawing validation remains pending."
+      ]
+    }
+  ]
+}
