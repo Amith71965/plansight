@@ -33,3 +33,14 @@ media-setup:
 
 clip:
 	bash scripts/clip.sh
+
+.PHONY: pilot pilot-preview pilot-clip
+pilot:
+	$(PY) -m plansight.pilot
+
+pilot-preview:
+	$(PY) media/geometry/score.py
+	$(PY) -m scripts.capture_pilot
+
+pilot-clip: pilot-preview
+	HYPERFRAMES_NO_TELEMETRY=1 .cache/tools/node_modules/.bin/hyperframes render media/renders/pilot --fps 30 --workers 2 --quality delivery --crf 18 --output media/renders/pilot.mp4 --no-best-effort

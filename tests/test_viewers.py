@@ -6,7 +6,7 @@ import unittest
 class ViewerTests(unittest.TestCase):
     def setUp(self):
         self.pages = [(Path(__file__).resolve().parents[1] / f"docs/interactive/{name}.html").read_text(encoding="utf-8")
-                      for name in ("system", "training")]
+                      for name in ("system", "training", "pilot")]
 
     def test_print_resets_camera_and_overrides_preset(self):
         for page in self.pages:

@@ -6,7 +6,7 @@ Start with lighting fixtures, receptacles and switches. Choose the actual subcla
 
 ## How progress is measured
 
-The table defines proposed exit criteria. Only the Phase 0 geometry and identity results have been measured. Each phase has a topic branch, a set of small commits, one PR, reproducible evidence and a clip. Start the next phase after the current PR is reviewed and merged. Follow [the Git and TDD workflow](WORKFLOW.md) and [the capture plan](media/README.md).
+The table defines proposed exit criteria. The geometry demo and [synthetic dataset audit](docs/dataset/verification.md) are reproducible. Real-world validation is pending. Each phase has a topic branch, a set of small commits, one PR, reproducible evidence and a clip. Start the next phase after the current PR is reviewed and merged. Follow [the Git and TDD workflow](WORKFLOW.md) and [the capture plan](media/README.md).
 
 | Phase and branch | First failing test | Gate for review | Evidence to save |
 |---|---|---|---|
@@ -35,7 +35,9 @@ The table defines proposed exit criteria. Only the Phase 0 geometry and identity
 4. Group by project and drawing family, deduplicate revisions, then split **before** cropping or generating derivatives. Reserve a second evaluation slice by symbol design. Save deterministic seeds, hashes and an immutable partition manifest. If data is scarce, use grouped validation and preserve an independent final set.
 5. Generate original vector layouts and symbol variants with exact labels, distractors, line weights, noise and crossed wiring. Use a separate generator seed and style family for validation. Keep real and synthetic metrics in separate rows. With only synthetic data, publish a synthetic benchmark and mark real-world validation pending.
 
-**Next test** — Create two records with different filenames and identical parent project IDs in training and test. Require a split-validation error that names the group. Add the valid pair, missing permission, conflicting checksum, duplicate revision and synthetic-parent cases next.
+**First regression covered** — Two filenames from `site-17` used to pass in different splits. The validator now names the leaking group. It also checks valid pairs, missing permissions, conflicting checksums, revision groups and synthetic parents.
+
+**Current evidence** — The [public pilot](docs/dataset/README.md) has 12 synthetic projects with matched clean and noisy pages. The [film](docs/images/pilot.mp4) reproduces a rejected train/test assignment. Real drawing permissions, human re-labeling and an independent evaluation set remain open.
 
 ## 02 · Document ingestion
 

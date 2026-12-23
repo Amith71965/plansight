@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keeping a drawing family together</title>
+<script src="gsap.min.js"></script>
+<script src="evidence.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#071723;color:#f5f7ee;font-family:Arial,sans-serif}
+main{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 55% 75%,#143e4d,#071723 75%)}
+#plates{position:absolute;left:360px;top:238px;width:1200px;height:800px;transform-origin:136px 190px}
+svg,.paper,#compare{position:absolute;inset:0;width:1200px;height:800px}
+.paper{box-shadow:0 12px 34px #01091252}
+#compare{overflow:hidden}
+#beam{position:absolute;width:5px;height:800px;background:#00bda4;box-shadow:0 0 38px 10px #02f0bf69}
+#title,#head,#verdict,#audit{position:absolute;left:160px;right:160px;text-align:center}
+#head,#audit,#verdict{font:26px monospace;color:#75e4cd;letter-spacing:1px}
+#head{top:92px}
+#title{top:140px;font-size:69px;letter-spacing:-2.5px}
+#verdict{bottom:126px;font-size:33px;color:#ffbf71}
+#audit{bottom:80px;color:#c4dce6}
+#plates text{font-family:monospace}
+.label{position:absolute;top:-60px;left:0;white-space:nowrap;letter-spacing:2px;font:32px monospace;color:#bfe1ec}
+#comparison{position:absolute;left:360px;top:238px;transform-origin:0 0}
+</style>
+</head>
+<body>
+<main id="pilot" data-composition-id="pilot" data-width="1920" data-height="1080" data-start="0" data-duration="14">
+<div id="plates" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="paper" id="clean"></div>
+  <div id="compare"><div id="grain" data-layout-allow-occlusion></div><div id="beam"></div></div>
+  <svg id="truth" viewBox="0 0 1200 800" data-layout-allow-occlusion></svg>
+  <span class="label" id="left"></span>
+</div>
+<div id="comparison" data-layout-allow-overlap><div class="paper" id="other" data-layout-allow-occlusion></div><span class="label" id="right"></span></div>
+<div id="head">SYNTHETIC DATA   /   SOURCE ANNOTATIONS</div>
+<div id="title">Label the plan. Exclude the legend.</div>
+<div id="verdict"></div><div id="audit"></div>
+<audio class="clip" id="sound" data-track-index="1" data-start="0" data-duration="14" src="score.wav"></audio>
+</main>
+<script>
+const data = window.proof;
+const el = id => document.getElementById(id);
+el("clean").innerHTML = data.clean;
+el("grain").innerHTML = data.grain;
+el("other").innerHTML = data.grain;
+const tl = gsap.timeline({paused:true});
+function rect(row,fill,ink) {
+  const [x,y,r,b] = row.box;
+  const box=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  for(const [key,val] of Object.entries({x,y,width:r-x,height:b-y,fill,stroke:ink,"stroke-width":3}))box.setAttribute(key,val);
+  el("truth").appendChild(box);
+  return box;
+}
+const masks=data.exclude.map(row=>rect(row,"#b45d212c","#d87933"));
+const boxes=data.boxes.map(row=>rect(row,"#00bd9334","#008974"));
+const {train,validation,test}=data.splits;
+const startX=200-360-136*(1-.59);
+const startY=342-238-190*(1-.59);
+tl.fromTo("#plates",{x:428,y:279,scale:2.32},{x:102,y:-20,scale:.78,duration:2.15,ease:"power3.inOut"},0)
+  .fromTo(boxes,{opacity:0},{opacity:1,duration:.18,stagger:.105},.18)
+  .fromTo(masks,{opacity:0},{opacity:1,duration:.44,stagger:.11},2)
+  .set("#verdict",{textContent:data.boxes.length+" labeled instances   /   "+data.exclude.length+" excluded regions"},2)
+  .fromTo("#verdict",{opacity:0},{opacity:1,duration:.4},2)
+  .to("#truth, #title, #verdict",{opacity:0,duration:.3},3.85)
+  .set("#title",{textContent:"Keep both versions together."},4.15)
+  .to("#title",{opacity:1,duration:.32},4.15)
+  .fromTo("#compare",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:1.42,ease:"power2.inOut"},4.23)
+  .fromTo("#beam",{x:0},{x:1200,duration:1.42,ease:"power2.inOut"},4.23)
+  .set("#compare",{opacity:0},5.66)
+  .fromTo("#comparison",{opacity:0,x:131.92,y:21.8,scale:.78},{opacity:1,duration:.01},5.65)
+  .to("#comparison",{x:652,y:104,scale:.59,duration:1.14,ease:"power3.inOut"},5.66)
+  .to("#plates",{x:startX,y:startY,scale:.59,duration:1.14,ease:"power3.inOut"},5.66)
+  .set("#left",{textContent:data.parent+"    /    CLEAN"},6.5)
+  .set("#right",{textContent:data.parent+"    /    SIMULATED"},6.5)
+  .set("#verdict",{textContent:"REJECTED    /    TRAIN + TEST",color:"#ffa77e"},7.04)
+  .to("#verdict",{opacity:1,duration:.25},7.04)
+  .set("#audit",{textContent:data.failure},7.32)
+  .to("#audit, #title, #verdict",{opacity:0,duration:.35},10)
+  .set("#title",{textContent:"One project. One split."},10.4)
+  .set("#verdict",{textContent:data.parent+"    /    "+data.split.toUpperCase(),color:"#75e4cd"},10.4)
+  .set("#audit",{textContent:"Pilot pages     "+train+" train     "+validation+" validation     "+test+" test"},10.4)
+  .to("#audit, #title, #verdict",{opacity:1,duration:.42},10.4)
+  .to("#left, #right",{color:"#75e4cd",duration:1.2},10.6)
+  .to("#head",{opacity:.82,duration:.5},13.5);
+window.__timelines=window.__timelines||{};
+window.__timelines.pilot=tl;
+</script>
+</body>
+</html>

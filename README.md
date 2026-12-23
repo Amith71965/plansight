@@ -12,23 +12,24 @@
 An electrical takeoff research project for large plans, changing symbol legends and imperfect scans.
 
 [**Watch the geometry study**](docs/images/geometry.mp4) &nbsp;·&nbsp;
+[**Watch the split audit**](docs/images/pilot.mp4) &nbsp;·&nbsp;
 [**Results**](#-results) &nbsp;·&nbsp;
 [**Architecture**](#-architecture) &nbsp;·&nbsp;
 [**Roadmap**](ROADMAP.md) &nbsp;·&nbsp;
 [**Development workflow**](WORKFLOW.md)
 
-![Stage](https://img.shields.io/badge/stage-foundation-047864?style=flat-square)
+![Stage](https://img.shields.io/badge/stage-synthetic%20pilot-047864?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-23-047864?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-48-047864?style=flat-square)
 
-[<img src="docs/images/geometry.png" alt="An original electrical drawing covered by six overlapping windows" width="900">](docs/images/geometry.mp4)
+[<img src="docs/images/geometry.png" alt="Six numbered windows lifted from an electrical drawing" width="900">](docs/images/geometry.mp4)
 
-<sub>A synthetic sheet with six windows calculated by the Python CLI. The colored edges show how the crops overlap.</sub>
+<sub>Six windows lift off a synthetic sheet and return to their original coordinates. The Python CLI calculates each crop.</sub>
 
 </div>
 
 > [!IMPORTANT]
-> Phase 0 implements sheet geometry, a reproducible example and development checks. Training, OCR, fixture detection, estimator review and deployment are planned. The project has no validated takeoff accuracy yet.
+> Phase 1 adds a reproducible synthetic dataset and checks for split leakage and missing permissions. Real drawings and human label review are pending. No model has been trained or evaluated.
 
 ## ✦ What it does
 
@@ -43,12 +44,17 @@ A small fixture can disappear when a whole drawing is resized for a detector. Pl
 
 ## ✦ Results
 
+[<img src="docs/dataset/contact.svg" alt="A clean lighting plan and its simulated scan, both kept in training" width="900">](docs/images/pilot.mp4)
+
+What happens if the clean drawing goes into training and its noisy copy goes into test? The audit rejects both assignments together and names their shared project. [Watch the example](docs/images/pilot.mp4) or inspect the [data card and permissions](docs/dataset/README.md).
+
 | Check | Current evidence |
 |---|---|
 | Coverage | 704 combinations of small sheet dimensions and overlaps, with every pixel covered and no duplicate window |
 | Geometry example | 2,500 × 1,600 pixels → six 1,024 × 1,024 windows with at least 128 pixels of overlap |
-| Automated checks | 23 tests across geometry, CLI output, publishing, media and offline viewers |
-| Architecture | Both proposed diagrams passed Archify validation, delivery, output inspection and browser checks |
+| Synthetic pilot | 12 layouts × two renderings = 24 pages. The 166 fixture placements appear twice, giving 332 annotations. |
+| Split audit | 14 train, 4 validation and 6 test pages. No declared project, revision, duplicate group or synthetic parent crosses a split. |
+| Automated checks | 48 tests, including byte-for-byte regeneration and rejected permission changes. [Verification record](docs/dataset/verification.md) |
 
 <details>
 <summary><b>What the numbers tell us</b></summary>
@@ -58,6 +64,8 @@ The last window shifts back to the page edge. This avoids gaps and can increase 
 </details>
 
 ## ✦ Architecture
+
+The [dataset diagram](docs/diagrams/pilot.png) follows the running code from project seeds to verified page and label hashes. The takeoff and training designs below show planned work.
 
 <img src="docs/diagrams/system.png" alt="Proposed drawing ingestion, page jobs, detector, legend reader, matching, reviewer and approval-gated export" width="960">
 
@@ -74,35 +82,38 @@ Split projects before generating crops. Freeze the model on validation data and 
 
 | View | Editable source | Images | Interactive viewer |
 |---|---|---|---|
+| Implemented pilot | [Archify JSON](docs/diagrams/pilot.archify.json) | [SVG](docs/diagrams/pilot.svg) · [PNG](docs/diagrams/pilot.png) | [Offline HTML](docs/interactive/pilot.html) |
 | Planned takeoff | [Archify JSON](docs/diagrams/system.archify.json) | [SVG](docs/diagrams/system.svg) · [PNG](docs/diagrams/system.png) | [Offline HTML](docs/interactive/system.html) |
 | Training and release | [Archify JSON](docs/diagrams/training.archify.json) | [SVG](docs/diagrams/training.svg) · [PNG](docs/diagrams/training.png) | [Offline HTML](docs/interactive/training.html) |
 
-Open the HTML files from a local checkout to explore the relationships. The export step applies print, keyboard and WebM compatibility fixes. Regenerate the full set with `ARCHIFY_ROOT=/path/to/archify make diagrams` using Archify 3.4, Node, Chromium and Inkscape.
+Open the HTML files locally to explore the relationships. See the [pilot export steps](docs/dataset/README.md#implementation-diagram) for the implemented flow. Regenerate the two proposed designs with `ARCHIFY_ROOT=/path/to/archify make diagrams` using Archify 3.4, Node, Chromium and Inkscape.
 
 ## ✦ Run it yourself
 
-From the checkout root with Python 3.10+, Make and Git installed, run
+From the checkout root with Python 3.10+, Make and Git installed, run `make setup` only if the project environment is missing. Then run
 
 ```bash
-make setup
 source .venv/bin/activate
 make verify
 make demo
+make pilot
+.venv/bin/python -m plansight.audit docs/dataset/manifest.jsonl docs/dataset/rights.json --use demo
 ```
 
-The geometry demo uses the Python standard library, requires no GPU and makes no network requests. It prints half-open `[left, top, right, bottom]` bounds in source pixels.
+These commands use the standard library and run offline on a CPU. The geometry demo prints half-open `[left, top, right, bottom]` bounds in source pixels. The pilot rebuilds the drawing pairs in a temporary directory. The audit checks that the reviewed permissions cover every page and label used in the demo.
 
 <details>
 <summary><b>Repository layout</b></summary>
 
 ```text
-plansight/           Tile geometry and CLI
-tests/               Coverage, CLI and commit identity tests
+plansight/           Tile geometry, pilot generator and manifest audit
+tests/               Geometry, provenance, CLI, publishing and media tests
 scripts/             Setup, verification, publishing and rendering
+docs/dataset/        Frozen manifest, grants, sample pair and verification
 docs/diagrams/       Archify sources and static exports
 docs/interactive/    Standalone HTML viewers
-docs/images/         Brand mark, poster and reviewed clip
-media/               Reproducible composition and capture plan
+docs/images/         Brand mark, poster and reviewed films
+media/               Reproducible compositions and capture plan
 ```
 
 </details>
@@ -111,4 +122,4 @@ media/               Reproducible composition and capture plan
 
 Start with a failing test, implement the smallest passing change and refactor. Group related commits into one reviewed pull request. [The roadmap](ROADMAP.md) sets out ten phases, each with its first test, evidence and exit criteria. [The launch plan](media/README.md) records what to capture as each feature becomes usable.
 
-The next gate is a dataset manifest that rejects leaked project families and tracks which uses the source permits.
+The next data milestone is permission to use real plans from several designers, followed by a second labeling pass and a record of how disagreements were resolved.
